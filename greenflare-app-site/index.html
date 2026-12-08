@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!--
+        Project: GreenFlare - Escape From Tarkov Companion App Landing Page
+        Author: Jonathan Alvarez
+        Course: GIT 418 Advanced Interactive Scripting, Final Project
+        Instructor: Professor Licia Bailey
+        Date: December 2026
+        Description: Single-page marketing site for GreenFlare, a free Escape From Tarkov Companion app by Wyrmware Studios (Jonathan Alvarez)
+        Asset Credits: 
+            - App Screenshots: captured by author from GreenFlare App
+            - GreenFlare logo and wordmark: created by author
+            - Fonts: Black ops one and Roboto, Google Fonts (SIL Open Font License)
+            - Libraries: jQuery, jQuery UI, Slick Carousel (via CDN)
+            - Game Data reference: tarkov.dev
+            - Escape From Tarkov is a trademark of Battlestate Games. This site is fan-made and not affiliated with or endorsed by Battlestate Games.
+    -->
+    
+    <!--meta tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GreenFlare is a free Escape from Tarkov companion app for tracking tasks, hideout upgrades, barters, Kappa requirements and story chapter progress.">
+    
+    <!--favicon-->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!--jQuery UI theme-->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    
+    <!--Slick carousel styles-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
+    <!--style sheet-->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!--scripts-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
+    <script src="js/main.js" defer></script>
+    
+    <!--add google fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Roboto:wght@400;500;700&amp;display=swap">
+    
+    <!--title-->
+    <title>GreenFlare | Escape From Tarkov Companion App</title>
+</head>
+    
+<!--body content-->
+<body>
+
+<!--Header element-->
+<header class="site-header">
+    <!--Logo-->
+    <a href="#top" class="logo">
+        <img src="images/greenflare-shield.png" alt="GreenFlare Shield logo" width="44">
+        <span class="wordmark"><span class="green">GREEN</span><span class="gold">FLARE</span></span>
+    </a>
+
+    <!--Nav-->
+    <nav class="main-nav" aria-label="Main">
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#themes">Themes</a></li>
+            <li><a href="#beta">Beta</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <!--call to action btn-->
+    <a href="#beta" class="btn btn-primary">Join the Beta</a>
+</header>
+
+<!--Main elements-->
+<main>
+
+    <!--Hero-->
+    <section id="top" class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Escape From Tarkov Companion App</p>
+            <h1>Stop Alt-Tabbing. Start Extracting.</h1>
+            <p class="hero-intro">Know exactly which items to keep, how to complete your tasks, and what your hideout needs next. GreenFlare puts your entire Tarkov progression in your pocket, free, with no ads.</p>
+            <div class="hero-buttons">
+                <a href="#beta" class="btn btn-primary">Join the Beta</a>
+                <a href="#features" class="btn btn-outline">See Features</a>
+            </div>
+            <p>Free on Android and iOS - works on mobile and tablets</p>
+        </div>
+        <!--images for mobile and tablet versions of app-->
+        <div class="hero-images">
+            <img class="hero-phone" src="images/dashboard-tab.png" alt="GreenFlare app dashboard on mobile">
+            <img class="hero-tablet" src="images/dashboard-tablet.png" alt="GreenFlare app dashboard on tablet">
+        </div>
+    </section>
+
+    <!--Features-->
+    <section id="features" class="features">
+        <p class="eyebrow">Features</p>
+        <h2>Everything between raids</h2>
+        <div id="feature-tabs">
+            <ul>
+                <li><a href="#tab-tasks">Tasks</a></li>
+                <li><a href="#tab-hideout">Hideout</a></li>
+                <li><a href="#tab-barters">Barters</a></li>
+                <li><a href="#tab-story">Story</a></li>
+                <li><a href="#tab-maps">Maps</a></li>
+            </ul>
+            <!--task screen tab-->
+            <div id="tab-tasks" class="tab-panel">
+                <div class="tab-text">
+                    <h3>Every trader, every task</h3>
+                    <p>Browse tasks by trader and loyalty level. View task unlock requirements, objectives and pin the ones you are running in your next raid.</p>
+                    <ul>
+                        <li>Pinned task card across all traders</li>
+                        <li>Separate progress for PvP, PvE, and Seasonal characters</li>
+                        <li>Kappa required tasks flagged at a glance</li>
+                    </ul>
+                </div>
+                <img src="images/task-tab.png" alt="expandable list of a trader's task list">
+            </div>
+            <!--hideout screen tab-->
+            <div id="tab-hideout" class="tab-panel">
+                <div class="tab-text">
+                    <h3>Become a master of your hideout</h3>
+                    <p>Track what items you need for each station and view the crafting recipes and requirements to unlock them.</p>
+                    <ul>
+                        <li>Every station unlocks dynamically</li>
+                        <li>View what is needed to unlock certain crafts</li>
+                        <li>Shows what items you still need for each station upgrade</li>
+                    </ul>
+                </div>
+                <img src="images/hideout-tab.png" alt="expandable list of hideout stations and their requirements">
+            </div>
+            <!--barters screen tab-->
+            <div id="tab-barters" class="tab-panel">
+                <div class="tab-text">
+                    <h3>Find your favorite barters</h3>
+                    <p>Search by item name or category. See what it takes to unlock each one.</p>
+                    <ul>
+                        <li>Organized by trader and loyalty level</li>
+                        <li>Add your favorite barters to your Favorites</li>
+                        <li>Search by item name and category</li>
+                    </ul>
+                </div>
+                <img src="images/barters-tab.png" alt="expandable list of barter recipes for a trader">
+            </div>
+            <!--story chapter screen tab-->
+            <div id="tab-story" class="tab-panel">
+                <div class="tab-text">
+                    <h3>Find out what happened in Tarkov and escape</h3>
+                    <p>All story chapters broken into clear steps and hints on how to begin each chapter.</p>
+                    <ul>
+                        <li>Check off steps as you go</li>
+                        <li>Pick an ending and follow steps to complete each ending</li>
+                        <li>View what you need to do to unlock each chapter</li>
+                    </ul>
+                </div>
+                <img src="images/story-tab.png" alt="list of story chapters in Tarkov">
+            </div>
+            <!--Maps screen tab-->
+            <div id="tab-maps" class="tab-panel">
+                <div class="tab-text">
+                    <h3>Get familiar with each location</h3>
+                    <p>Links to all interactive maps to find key points of interest and exfils.</p>
+                    <ul>
+                        <li>Links directly to Tarkov.dev interactive maps</li>
+                        <li>Each map includes Exfils, task objectives and loot areas</li>
+                        <li>Helps new and returning players get familiar with each location of Tarkov</li>
+                    </ul>
+                </div>
+                <img src="images/map-tab.png" alt="grid of map locations that link to Tarkov.dev maps">
+            </div>
+        </div>
+    </section>
+
+    <!--Screens-->
+    <section id="screens" class="screens">
+        <p class="eyebrow">Screens</p>
+        <h2>See it in action</h2>
+        <!--carousel to display different screen in app-->
+        <div class="screen-carousel">
+            <div class="slide">
+                <img src="images/dashboard-tab.png" alt="GreenFlare app screen showing overall character progress">
+                <h3>Dashboard</h3>
+                <p>View your character's progress in one quick snapshot.</p>
+            </div>
+            <div class="slide">
+                <img src="images/kappa-tab.png" alt="GreenFlare kappa tracker checklist">
+                <h3>Kappa Tracker</h3>
+                <p>Track what it takes to get the Kappa Container.</p>
+            </div>
+            <div class="slide">
+                <img src="images/barter-screen.png" alt="GreenFlare app screen with list of barters">
+                <h3>Barters</h3>
+                <p>Search and favorite barters for each trader.</p>
+            </div>
+            <div class="slide">
+                <img src="images/achievements-tab.png" alt="GreenFlare app screen with list of in game achievements">
+                <h3>Achievements</h3>
+                <p>View your collection of achievements you have earned in Tarkov.</p>
+            </div>
+            <div class="slide">
+                <img src="images/crafting-tab.png" alt="GreenFlare app screen with list of in game craft recipes">
+                <h3>Crafting</h3>
+                <p>See what crafting recipes each Hideout Station offers and what tasks unlock high-tier crafts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!--Themes-->
+    <section id="themes" class="themes">
+        <p class="eyebrow">Themes</p>
+        <h2>10 free themes for a custom experience</h2>
+        <p id="theme-count" class="theme-count" aria-live="polite"></p>
+        <div id="theme-list" class="theme-list">
+
+        </div>
+        <p id="theme-error" class="error-message" hidden>Themes could not be loaded right now. Please try again later.</p>
+        <button type="button" id="load-more" class="btn btn-outline">Load more themes</button>
+    </section>
+
+    <!--Beta-->
+    <section id="beta" class="beta">
+        <div class="beta-signup">
+            <p class="eyebrow">Beta</p>
+            <h2>Get in before launch</h2>
+            <p class="beta-intro">Tell us your character name, preferred platform, device, and game mode.</p>
+            <!--form for visitors to enter device and platform preference-->
+            <form id="beta-form">
+                <label for="charName">Character Name</label>
+                <input type="text" id="charName" name="charName" required>
+                <label for="platform">Platform</label>
+                <select id="platform" name="platform">
+                    <option value="Android">Android</option>
+                    <option value="iOS">iOS</option>
+                </select>
+                <label for="device">Device</label>
+                <select id="device" name="device">
+                    <option value="Mobile">Mobile</option>
+                    <option value="Tablet">Tablet</option>
+                </select>
+                <label for="mode">Game Mode</label>
+                <select id="mode" name="mode">
+                    <option value="PvP/Seasonal">PvP/Seasonal</option>
+                    <option value="PvE">PvE</option>
+                    <option value="Both">Both</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Save my Spot</button>
+            </form>
+        </div>
+        <aside id="beta-saved" class="beta-saved" hidden>
+            <p class="eyebrow">Saved on this device</p>
+            <h3 id="welcome-message">Welcome back</h3>
+            <p id="saved-details"></p> 
+            <button type="button" id="clear-beta" class="btn btn-outline">Clear my info</button>       
+        </aside>
+    </section>
+
+    <!--FAQs-->
+    <section id="faq" class="faq">
+        <p class="eyebrow">FAQs</p>
+        <h2>Questions</h2>
+        <div id="faq-list">
+            <h3>Is GreenFlare free?</h3>
+            <div>
+                <p>Yes. All of GreenFlare's features and 10 themes are totally free.</p>
+            </div>
+            <h3>Is my progress shared between game modes?</h3>
+            <div>
+                <p>No, all your character progress between each mode (PvP, PvE, Seasonal) is tracked separately.</p>
+            </div>
+            <h3>Is GreenFlare affiliated with Battlestate Games?</h3>
+            <div>
+                <p>GreenFlare is a fan-made application that is NOT affiliated with BSG.</p>
+            </div>
+            <h3>Will there be future updates?</h3>
+            <div>
+                <p>Yes. New features or reworks of the current features will be available as Tarkov evolves.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!--footer element-->
+<footer class="site-footer">
+    <div class="footer-brand">
+        <!--Wordmark, A Wyrmware Studios App, copyright-->
+        <span class="wordmark"><span class="green">GREEN</span><span class="gold">FLARE</span></span>
+        <p class="footer-studio">A Wyrmware Studios App</p>
+        <p class="copyright">&copy; Wyrmware Studios 2026</p>
+    </div>
+    <!--footer nav-->
+    <nav class="footer-nav" aria-label="Footer">
+        <p class="eyebrow">On this page</p>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screens">Screens</a></li>
+            <li><a href="#themes">Themes</a></li>
+            <li><a href="#beta">Beta</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+    <div class="footer-credits">
+        <p class="eyebrow">Fine Print</p>
+        <!--not affiliated with BattleState Games, data credit, image credits-->
+        <p class="disclaimer">GreenFlare is a fan-made tracker app and is not affiliated with or endorsed by <span><a href="https://www.battlestategames.com/">Battlestate Games</a></span>.</p>
+        <p class="disclaimer">Game data courtesy of <span><a href="https://tarkov.dev/">tarkov.dev</a></span></p>
+    </div>
+</footer>
+</body>
+</html>

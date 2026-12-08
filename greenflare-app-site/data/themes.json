@@ -1,0 +1,83 @@
+{
+    "themes": [
+        {
+            "name": "Night Vision",
+            "style": "NVGs",
+            "description": "Green-on-black readouts inspired by night vision optics.",
+            "image": "images/themes/night-vision.png",
+            "alt": "GreenFlare dashboard screen in the Night Vision theme"
+        },
+
+        {
+            "name": "Shopaholic",
+            "style": "Killa",
+            "description": "Yellow-on-black tracksuit stripes and bullet background overlay inspired by the Tarkov Boss Killa.",
+            "image": "images/themes/shopaholic.png",
+            "alt": "GreenFlare dashboard screen in the Shopaholic theme"
+        },
+
+        {
+            "name": "Sledgehammer",
+            "style": "Tagilla",
+            "description": "Concrete floor background with Sledgehammer elements inspired by Tarkov Boss Tagilla.",
+            "image": "images/themes/sledgehammer.png",
+            "alt": "GreenFlare dashboard screen in the Sledgehammer theme"
+        },
+
+        {
+            "name": "Minotaur's Maze",
+            "style": "Labyrinth",
+            "description": "Light brown-on-dark brown Maze background with barbed wire elements inspired by the Labyrinth Map.",
+            "image": "images/themes/minotaur-maze.png",
+            "alt": "GreenFlare dashboard screen in the Minotaur's Maze theme"
+        },
+
+        {
+            "name": "Hidden Order",
+            "style": "Cultist",
+            "description": "Cyan-on-black wood grain background with cultist elements inspired by cultist faction in Tarkov.",
+            "image": "images/themes/hidden-order.png",
+            "alt": "GreenFlare dashboard screen in the Hidden Order theme"
+        },
+
+        {
+            "name": "Chill Pad",
+            "style": "Relax Room",
+            "description": "Neon hexagon background inspired by the Relax Room on the Streets of Tarkov location.",
+            "image": "images/themes/chill-pad.png",
+            "alt": "GreenFlare dashboard screen in the Chill Pad theme"
+        },
+
+        {
+            "name": "Pack Rat",
+            "style": "Rat",
+            "description": "Cardboard background and tape elements inspired by community term: Rat (player who camps).",
+            "image": "images/themes/pack-rat.png",
+            "alt": "GreenFlare dashboard screen in the Pack Rat theme"
+        },
+
+        {
+            "name": "Research Division",
+            "style": "TerraGroup",
+            "description": "Blueprint grid background inspired by TerraGroup and the Labs location in Tarkov.",
+            "image": "images/themes/research-division.png",
+            "alt": "GreenFlare dashboard screen in the Research Division theme"
+        },
+
+        {
+            "name": "Covert Ops",
+            "style": "Black Division",
+            "description": "Red-on-black smoke background with fingerprint elements inspired by Black Division faction in Tarkov.",
+            "image": "images/themes/covert-ops.png",
+            "alt": "GreenFlare dashboard screen in the Covert Ops theme"
+        },
+
+        {
+            "name": "Operator",
+            "style": "PMC",
+            "description": "Army camo background inspired by PMC faction in Tarkov.",
+            "image": "images/themes/operator.png",
+            "alt": "GreenFlare dashboard screen in the Operator theme"
+        }
+    ]
+}
