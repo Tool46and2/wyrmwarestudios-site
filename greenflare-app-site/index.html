@@ -40,7 +40,10 @@
     <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
     <script src="js/main.js" defer></script>
-    
+
+    <!--Web3Forms client script: adds hCaptcha to the contact form-->
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+
     <!--add google fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,13 +70,10 @@
             <li><a href="#features">Features</a></li>
             <li><a href="#screens">Screens</a></li>
             <li><a href="#themes">Themes</a></li>
-            <li><a href="#beta">Beta</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li><a href="#faq">FAQ</a></li>
         </ul>
     </nav>
-
-    <!--call to action btn-->
-    <a href="#beta" class="btn btn-primary">Join the Beta</a>
 </header>
 
 <!--Main elements-->
@@ -85,11 +85,20 @@
             <p class="eyebrow">Escape From Tarkov Companion App</p>
             <h1>Stop Alt-Tabbing. Start Extracting.</h1>
             <p class="hero-intro">Know exactly which items to keep, how to complete your tasks, and what your hideout needs next. GreenFlare puts your entire Tarkov progression in your pocket, free, with no ads.</p>
+            <!--app store buttons (text-only placeholders until launch)-->
             <div class="hero-buttons">
-                <a href="#beta" class="btn btn-primary">Join the Beta</a>
-                <a href="#features" class="btn btn-outline">See Features</a>
+                <!--PLACEHOLDER: replace with official App Store badge + link at launch-->
+                <a href="#" class="btn btn-primary btn-store store-link">
+                    <span class="store-small">Download on the</span>
+                    <span class="store-large">App Store</span>
+                </a>
+                <!--PLACEHOLDER: replace with official Google Play badge + link at launch-->
+                <a href="#" class="btn btn-primary btn-store store-link">
+                    <span class="store-small">Get it on</span>
+                    <span class="store-large">Google Play</span>
+                </a>
             </div>
-            <p>Free on Android and iOS - works on mobile and tablets</p>
+            <p>Coming soon to iOS and Android. Free on mobile and tablets.</p>
         </div>
         <!--images for mobile and tablet versions of app-->
         <div class="hero-images">
@@ -224,41 +233,68 @@
         <button type="button" id="load-more" class="btn btn-outline">Load more themes</button>
     </section>
 
-    <!--Beta-->
-    <section id="beta" class="beta">
-        <div class="beta-signup">
-            <p class="eyebrow">Beta</p>
-            <h2>Get in before launch</h2>
-            <p class="beta-intro">Tell us your character name, preferred platform, device, and game mode.</p>
-            <!--form for visitors to enter device and platform preference-->
-            <form id="beta-form">
-                <label for="charName">Character Name</label>
-                <input type="text" id="charName" name="charName" required>
-                <label for="platform">Platform</label>
-                <select id="platform" name="platform">
-                    <option value="Android">Android</option>
-                    <option value="iOS">iOS</option>
-                </select>
-                <label for="device">Device</label>
-                <select id="device" name="device">
-                    <option value="Mobile">Mobile</option>
-                    <option value="Tablet">Tablet</option>
-                </select>
-                <label for="mode">Game Mode</label>
-                <select id="mode" name="mode">
-                    <option value="PvP/Seasonal">PvP/Seasonal</option>
-                    <option value="PvE">PvE</option>
-                    <option value="Both">Both</option>
-                </select>
-                <button type="submit" class="btn btn-primary">Save my Spot</button>
+    <!--Contact-->
+    <section id="contact" class="contact">
+        <p class="eyebrow">Contact</p>
+        <h2>Radio in</h2>
+        <p class="contact-intro">Found a bug? Got a feature idea? Send it our way.</p>
+
+        <!--contact form card: sent to Web3Forms with jQuery ajax (see js/main.js)-->
+        <div class="contact-card">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <!--Web3Forms access key: paste the real key from web3forms.com into value below-->
+                <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
+                <input type="hidden" name="subject" value="GreenFlare: New message from the website">
+                <input type="hidden" name="from_name" value="GreenFlare Website">
+
+                <!--honeypot spam trap: hidden from people, bots tend to tick it-->
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+                <p class="form-note"><span class="required-mark" aria-hidden="true">*</span> Required field</p>
+
+                <div class="form-field">
+                    <label for="contact-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="text" id="contact-name" name="name" required autocomplete="name">
+                </div>
+
+                <div class="form-field">
+                    <label for="contact-platform">Platform <span class="required-mark" aria-hidden="true">*</span></label>
+                    <select id="contact-platform" name="platform" required>
+                        <option value="">Choose a platform</option>
+                        <option value="Android">Android</option>
+                        <option value="iOS">iOS</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="contact-device">Device <span class="required-mark" aria-hidden="true">*</span></label>
+                    <select id="contact-device" name="device" required>
+                        <option value="">Choose a device</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Tablet">Tablet</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="contact-message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+                    <textarea id="contact-message" name="message" rows="6" required></textarea>
+                </div>
+
+                <!--hCaptcha, rendered by the Web3Forms client script-->
+                <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+
+                <button type="submit" class="btn btn-primary">Send It</button>
+
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>
-        <aside id="beta-saved" class="beta-saved" hidden>
-            <p class="eyebrow">Saved on this device</p>
-            <h3 id="welcome-message">Welcome back</h3>
-            <p id="saved-details"></p> 
-            <button type="button" id="clear-beta" class="btn btn-outline">Clear my info</button>       
-        </aside>
+
+        <!--email fallback: address is built in js/main.js so scrapers can't read it-->
+        <p class="email-fallback">
+            Prefer email?
+            <a class="email-link" data-user="greenflare" data-domain="wyrmwarestudios.com"></a>
+            <noscript>greenflare [at] wyrmwarestudios [dot] com</noscript>
+        </p>
     </section>
 
     <!--FAQs-->
@@ -301,7 +337,7 @@
             <li><a href="#features">Features</a></li>
             <li><a href="#screens">Screens</a></li>
             <li><a href="#themes">Themes</a></li>
-            <li><a href="#beta">Beta</a></li>
+            <li><a href="#contact">Contact</a></li>
             <li><a href="#faq">FAQ</a></li>
         </ul>
     </nav>

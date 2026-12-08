@@ -4,7 +4,7 @@
     File: main.js
     Author: Jonathan Alvarez
     Date: December 2026
-    Description: scripting for GreenFlare site: tabs, carousel, themes, beta signup and FAQ accordion.
+    Description: scripting for GreenFlare site: tabs, carousel, themes, contact form (Web3Forms), protected email link and FAQ accordion.
 */
 
 $(function (){
@@ -19,7 +19,16 @@ $(function (){
         dots: true,
         arrows: true,
         infinite: true,
-        speed: 400
+        speed: 400,
+        //one slide at a time on phones (matches the 760px mobile breakpoint in styles.css)
+        responsive: [
+            {
+                breakpoint: 760,
+                settings: {
+                    slidesToShow: 1
+                }
+            }
+        ]
     });
 
     //themes: load theme cards from local JSON file with AJAX
@@ -71,47 +80,85 @@ $(function (){
     
     $("#load-more").on("click", showMoreThemes);
 
-    //Beta section: save form info to localStorage and show it on return visits
-    const betaKey = "greenflareBeta";
+    //Contact section: protected email link
+    //builds the address from data attributes so it never appears in the HTML source
+    $(".email-link").each(function (){
+        const address = $(this).data("user") + "@" + $(this).data("domain");
+        $(this).attr("href", "mailto:" + address).text(address);
+    });
 
-    function showSavedBeta(info){
-        $("#welcome-message").text("Welcome back, " + info.charName);
-        $("#saved-details").text(info.platform + " | " + info.device + " | " + info.mode + " | Signed Up " + info.date);
-        $("#beta-saved").prop("hidden", false);
+    //Contact section: send form to Web3Forms with ajax (no page redirect)
+    const formMessages = {
+        sending: "Sending...",
+        success: "Message received. Thanks for the intel.",
+        error: "Something went wrong. Please try again, or email us directly below."
+    };
+
+    //shows a success or error message in the status area
+    function showFormStatus(message, state){
+        $("#form-status")
+            .removeClass("is-success is-error")
+            .addClass(state)
+            .text(message);
     }
 
-    const savedBeta = localStorage.getItem(betaKey);
-
-    if (savedBeta){
-        showSavedBeta(JSON.parse(savedBeta));
+    //hCaptcha tokens only work once, so reset the widget after every attempt
+    function resetCaptcha(){
+        if (window.hcaptcha && typeof window.hcaptcha.reset === "function"){
+            try {
+                window.hcaptcha.reset();
+            } catch (err) {
+                //widget not rendered (e.g. blocked by an extension), nothing to reset
+            }
+        }
     }
 
-    //save info on submit
-    $("#beta-form").on("submit", function (event){
+    //runs only after the browser's required-field checks pass
+    $("#contact-form").on("submit", function (event){
         event.preventDefault();
 
-        const info = {
-            charName: $("#charName").val().trim(),
-            platform: $("#platform").val(),
-            device: $("#device").val(),
-            mode: $("#mode").val(),
-            date: new Date().toLocaleDateString()
-        };
+        const $form = $(this);
+        const $button = $form.find("button[type='submit']");
+        const buttonText = $button.text();
 
-        if (info.charName === "") {
+        //honeypot: people never see this box, so if it's checked it's a bot
+        if ($form.find("input[name='botcheck']").is(":checked")){
             return;
         }
 
-        localStorage.setItem(betaKey, JSON.stringify(info));
-        showSavedBeta(info);
-        this.reset();
-    });
-    
-    //clears saved data on button click
-    $("#clear-beta").on("click", function () {
-        localStorage.removeItem(betaKey);
-        $("#beta-saved").prop("hidden", true);
-        $("#charName").trigger("focus");
+        //turn the form fields into a plain object for JSON
+        const formData = {};
+        $.each($form.serializeArray(), function (i, field){
+            formData[field.name] = field.value;
+        });
+
+        //sending state
+        $button.prop("disabled", true).text(formMessages.sending);
+        showFormStatus("", "");
+
+        $.ajax({
+            url: $form.attr("action"),
+            method: "POST",
+            contentType: "application/json",
+            dataType: "json",
+            data: JSON.stringify(formData)
+        })
+            .done(function (response){
+                if (response.success){
+                    showFormStatus(formMessages.success, "is-success");
+                    $form[0].reset();
+                } else {
+                    showFormStatus(formMessages.error, "is-error");
+                }
+            })
+            .fail(function (){
+                //keep what the user typed so they can try again
+                showFormStatus(formMessages.error, "is-error");
+            })
+            .always(function (){
+                $button.prop("disabled", false).text(buttonText);
+                resetCaptcha();
+            });
     });
 
     //turns FAQs question list into jQuery UI accordion

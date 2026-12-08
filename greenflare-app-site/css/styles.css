@@ -150,7 +150,7 @@ main section{
 }
 
 /*alternating color of some sections*/
-.screens, .beta {
+.screens, .contact {
     background-color: #0d100d;
     border-top: 1px solid #2a322c;
     border-bottom: 1px solid #2a322c;
@@ -234,7 +234,29 @@ main section{
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 14px;
+}
+
+/*placeholder app store buttons: two-line text, equal widths*/
+.btn-store {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 210px;
+    padding: 10px 26px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.store-small {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.store-large {
+    font-size: 19px;
+    font-weight: 700;
 }
 
 /*Features section jQuery overrides*/
@@ -476,70 +498,114 @@ main section{
     margin: 0 auto;
 }
 
-/*Beta sign up form section styles*/
-.beta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: start;
+/*Contact section styles*/
+.contact {
+    text-align: center;
 }
 
-.beta-intro {
+.contact-intro {
+    margin: 0 0 32px;
     color: #b9bdb3;
     font-size: 17px;
 }
 
-#beta-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 480px;
-    margin-top: 24px;
+/*card that holds the form, fields stay left-aligned*/
+.contact-card {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 36px;
+    background-color: #181d19;
+    border: 1px solid #2a322c;
+    border-radius: 10px;
+    text-align: left;
 }
 
-#beta-form label {
-    margin-top: 8px;
+.form-note {
+    margin: 0 0 20px;
+    color: #b9bdb3;
+    font-size: 14px;
+}
+
+/*gold asterisk for required fields*/
+.required-mark {
+    color: #c2a24e;
+    font-weight: 700;
+}
+
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
     font-size: 14px;
     font-weight: 700;
 }
 
-#beta-form input, #beta-form select {
-    height: 48px;
-    padding: 0 14px;
-    background-color: #181d19;
+/*inputs: #6b776d border keeps 3:1 contrast against the card*/
+.form-field input, .form-field select, .form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background-color: #101310;
     border: 1px solid #6b776d;
     border-radius: 6px;
     color: #e8e6de;
     font-family: 'Roboto', Arial, sans-serif;
     font-size: 16px;
+    line-height: 1.4;
+    color-scheme: dark;
 }
 
-#beta-form input:focus-visible, #beta-form select:focus-visible {
-    outline: 2px solid #2f8f4e;
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible {
+    outline: 3px solid #c2a24e;
     outline-offset: 2px;
     border-color: #2f8f4e;
 }
 
-#beta-form button {
-    align-self: flex-start;
-    margin-top: 16px;
+.h-captcha {
+    max-width: 100%;
+    margin-bottom: 20px;
+    overflow-x: auto;
 }
 
-.beta-saved{
-    margin-top: 40px;
-    padding: 36px;
-    background-color: #181d19;
-    border: 1px solid #2f8f4e;
-    border-radius: 10px;
+#contact-form button:disabled {
+    opacity: 0.7;
+    cursor: wait;
 }
 
-.beta-saved h3 {
-    font-size: 30px;
+/*status message: gold for success, light red for errors*/
+.form-status {
+    margin: 16px 0 0;
+    font-weight: 700;
 }
 
-#saved-details {
-    margin: 0 0 24px;
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-success {
+    color: #c2a24e;
+}
+
+.form-status.is-error {
+    color: #f08a7a;
+}
+
+.email-fallback {
+    margin: 28px 0 0;
     color: #b9bdb3;
+}
+
+.email-link {
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 /*FAQ section styles*/
@@ -649,4 +715,84 @@ main section{
 
 .disclaimer {
     font-size: 13px;
+}
+
+/*Mobile styles (under 760px)*/
+@media (max-width: 759px) {
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    /*header: logo on top, nav centered underneath*/
+    .site-header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        height: auto;
+        padding: 12px 20px;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 20px;
+    }
+
+    /*tighter section spacing and smaller headings*/
+    main section {
+        padding: 56px 20px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    /*single-column layouts*/
+    .hero, .theme-list, .site-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        gap: 40px;
+    }
+
+    .hero-phone {
+        width: 38%;
+    }
+
+    .hero-tablet {
+        width: 58%;
+    }
+
+    #feature-tabs .tab-panel {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+        padding: 24px;
+    }
+
+    #feature-tabs .tab-panel img {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .screen-carousel {
+        padding: 0 56px;
+    }
+
+    .slide {
+        padding: 0;
+    }
+
+    .contact-card {
+        padding: 24px 20px;
+    }
+
+    .site-footer {
+        gap: 28px;
+        padding: 40px 20px;
+    }
 }
