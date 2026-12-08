@@ -160,10 +160,10 @@ button:focus-visible {
   color: var(--green);
 }
 
-.button-row {
+.hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
 }
 
@@ -255,16 +255,6 @@ button:focus-visible {
   text-decoration: none;
 }
 
-/* The icon PNG is square with the dragon in its middle band,
-   so object-fit crops away the transparent padding. */
-.logo-mark {
-  width: 92px;
-  height: 42px;
-  flex-shrink: 0;
-  object-fit: cover;
-  object-position: 50% 56%;
-}
-
 /* ===== Navigation ===== */
 .site-nav ul {
   display: flex;
@@ -285,20 +275,26 @@ button:focus-visible {
 }
 
 /* ===== Hero ===== */
+/* Two columns: animated logo left, text right (logo sizing lives in logo-animation.css) */
 .hero {
-  padding: 140px 0 128px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 90px 24px 100px;
 }
 
-.hero-inner {
-  max-width: 820px;
+.hero-text {
+  text-align: left;
 }
 
 .hero h1 {
   font-size: clamp(2rem, 5.5vw, 3.5rem);
 }
 
-.highlight {
+.mint {
   color: var(--mint);
   text-shadow: 0 0 24px rgba(184, 240, 201, 0.35);
 }
@@ -306,8 +302,8 @@ button:focus-visible {
 .hero-intro {
   font-size: 1.2rem;
   color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto 2rem;
+  max-width: 520px;
+  margin: 0 0 2rem;
 }
 
 /* ===== Section Bands ===== */
@@ -574,10 +570,34 @@ button:focus-visible {
 
 /* ==========================================================================
    Responsive styles
-   Breakpoints: Tablet 1024px | About 800px | Mobile 768px | Small phone 480px
+   Breakpoints: Tablet 1024px | Hero 900px | About 800px | Mobile 768px | Small phone 480px
    Desktop uses the styles above unchanged. Headings already scale with
    clamp() and the project grid wraps on its own, so tablet needs no block.
    ========================================================================== */
+
+/* ===== Responsive: Hero stacks (900px and below) ===== */
+/* Logo on top, text centered underneath */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 50px;
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}
 
 /* ===== Responsive: About stacks (under 800px) ===== */
 @media (max-width: 799px) {
@@ -640,7 +660,7 @@ button:focus-visible {
   }
 
   .hero {
-    padding: 72px 0 64px;
+    padding: 50px 20px 64px;
   }
 
   .project-media {
@@ -667,11 +687,11 @@ button:focus-visible {
 /* ===== Responsive: Small phone (480px and below) ===== */
 @media (max-width: 480px) {
   /* Hero buttons stack full width */
-  .hero .button-row {
+  .hero .hero-buttons {
     flex-direction: column;
   }
 
-  .hero .button-row .btn {
+  .hero .hero-buttons .btn {
     width: 100%;
   }
 }
@@ -697,6 +717,14 @@ button:focus-visible {
 
   .btn,
   .btn:hover {
+    transition: none;
+    transform: none;
+  }
+
+  /* No hover/focus lift on the header logo (extra class beats logo-animation.css, which loads later) */
+  .brand.logo .wyrm-mini,
+  .brand.logo:hover .wyrm-mini,
+  .brand.logo:focus-visible .wyrm-mini {
     transition: none;
     transform: none;
   }
