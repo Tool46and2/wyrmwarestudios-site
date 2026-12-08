@@ -4,7 +4,7 @@
     File: main.js
     Author: Jonathan Alvarez
     Date: December 2026
-    Description: scripting for GreenFlare site: tabs, carousel, themes, and contact form (Web3Forms).
+    Description: scripting for GreenFlare site: tabs, carousel, mobile menu, themes, and contact form (Web3Forms).
 */
 
 $(function (){
@@ -20,15 +20,62 @@ $(function (){
         arrows: true,
         infinite: true,
         speed: 400,
-        //one slide at a time on phones (matches the 760px mobile breakpoint in styles.css)
+        //fewer slides on smaller screens. Slick applies a breakpoint when the window
+        //is narrower than it, so 1025 = "1024px and below", 601 = "600px and below"
         responsive: [
             {
-                breakpoint: 760,
+                breakpoint: 1025,
                 settings: {
-                    slidesToShow: 1
+                    slidesToShow: 2
+                }
+            },
+            {
+                //one slide, no arrows on phones (swipe and dots still work)
+                breakpoint: 601,
+                settings: {
+                    slidesToShow: 1,
+                    arrows: false
                 }
             }
         ]
+    });
+
+    //mobile menu: hamburger button opens and closes the main nav at 768px and below
+    const $header = $(".site-header");
+    const $navToggle = $(".nav-toggle");
+    const $mainNav = $(".main-nav");
+    const desktopNav = window.matchMedia("(min-width: 769px)");
+
+    //tells the CSS the toggle works, so it can collapse the nav (without JS the links stay visible)
+    $header.addClass("nav-ready");
+
+    function setMenuOpen(isOpen){
+        $mainNav.toggleClass("is-open", isOpen);
+        $navToggle.attr("aria-expanded", String(isOpen));
+    }
+
+    $navToggle.on("click", function (){
+        setMenuOpen($navToggle.attr("aria-expanded") !== "true");
+    });
+
+    //close after choosing a link
+    $mainNav.on("click", "a", function (){
+        setMenuOpen(false);
+    });
+
+    //Escape closes the menu and puts focus back on the button
+    $(document).on("keydown", function (event){
+        if (event.key === "Escape" && $mainNav.hasClass("is-open")){
+            setMenuOpen(false);
+            $navToggle.trigger("focus");
+        }
+    });
+
+    //close if the screen grows past the mobile breakpoint
+    desktopNav.addEventListener("change", function (event){
+        if (event.matches){
+            setMenuOpen(false);
+        }
     });
 
     //themes: load theme cards from local JSON file with AJAX

@@ -65,8 +65,13 @@
     </a>
 
     <!--Nav-->
+    <!--mobile menu button: shown at 768px and below once js/main.js runs-->
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav-list" aria-label="Menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+
     <nav class="main-nav" aria-label="Main">
-        <ul>
+        <ul id="main-nav-list">
             <li><a href="#features">Features</a></li>
             <li><a href="#screens">Screens</a></li>
             <li><a href="#themes">Themes</a></li>
