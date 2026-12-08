@@ -289,22 +289,16 @@ main section{
 }
 
 /*Hero section styles*/
-/*three columns: animated badge | text | screenshots (logo sizing lives in logo-animation.css)*/
+/*two columns: text | screenshots*/
 /*no overflow:hidden here, it would cut the glow off in a hard line*/
 .hero {
     display: grid;
-    grid-template-columns: minmax(200px, .75fr) minmax(0, 1.25fr) minmax(0, 1.3fr);
-    grid-template-areas: "badge text images";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "text images";
     gap: clamp(28px, 3.5vw, 56px);
     align-items: center;
     max-width: 1440px;
     margin: 0 auto;
-}
-
-.hero-badge {
-    grid-area: badge;
-    display: flex;
-    justify-content: center;
 }
 
 .hero-text {
@@ -868,25 +862,9 @@ main section{
 
 /* ==========================================================================
    Responsive styles
-   Breakpoints: Hero 1180px | Tablet 1024px | Hero 820px | Mobile 768px | Small phone 480px
-   Desktop (above 1180px) uses the styles above unchanged.
+   Breakpoints: Tablet 1024px | Hero 820px | Mobile 768px | Small phone 480px
+   Desktop (above 1024px) uses the styles above unchanged.
    ========================================================================== */
-
-/*Hero: two columns (1180px and below)*/
-/*badge and text stacked on the left, screenshots on the right*/
-@media (max-width: 1180px) {
-    .hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas:
-            "badge images"
-            "text images";
-        row-gap: 24px;
-    }
-
-    .hero-badge {
-        justify-content: flex-start;
-    }
-}
 
 /*Tablet (1024px and below)*/
 @media (max-width: 1024px) {
@@ -937,18 +915,17 @@ main section{
 }
 
 /*Hero: one column (820px and below)*/
-/*badge, then text, then screenshots, all centered*/
+/*text, then screenshots, all centered*/
 @media (max-width: 820px) {
     .hero {
         grid-template-columns: 1fr;
         grid-template-areas:
-            "badge"
             "text"
             "images";
         text-align: center;
     }
 
-    .hero-badge, .hero-buttons {
+    .hero-buttons {
         justify-content: center;
     }
 }
