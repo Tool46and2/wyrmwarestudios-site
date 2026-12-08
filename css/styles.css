@@ -555,15 +555,6 @@ button:focus-visible {
   color: #ffb3c1;
 }
 
-.email-fallback {
-  margin: 1.75rem 0 0;
-  color: var(--text-muted);
-}
-
-.email-link {
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
 
 /* ===== Footer ===== */
 .site-footer {
