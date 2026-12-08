@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Project:     Wyrmware Studios Website
+  File:        index.html
+  Author:      Jonathan Alvarez
+  Date:        December 2026
+  Description: Home page for Wyrmware Studios, an independent app and game
+               studio. Introduces the studio, showcases projects (GreenFlare
+               and an upcoming title), and provides contact information.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wyrmware Studios is an independent studio building companion apps and games with a little bit of magic.">
+  <title>Wyrmware Studios | Independent App &amp; Game Studio</title>
+
+  <!-- Google Fonts: Cinzel (headings, wordmark) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!--Skip Link-->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!--Header-->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <!-- Placeholder logo mark. Swap for: <img src="images/wyrmware-logo.png" alt=""> -->
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span class="wordmark"><span class="wordmark-wyrm">WYRM</span><span class="wordmark-ware">WARE</span></span>
+      </a>
+
+      <!--Navigation-->
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!--Hero-->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">Independent App &amp; Game Studio</p>
+        <h1>Forged in fire. <span class="highlight">Wired</span> for play.</h1>
+        <p class="hero-intro">Wyrmware Studios is an independent studio building gaming tools and original games.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="#projects">Explore the Hoard</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!--Projects-->
+    <section class="band band-dark" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-heading">Treasures from the hoard</h2>
+        </div>
+
+        <div class="project-grid">
+
+          <!--Project Card: GreenFlare-->
+          <article class="project-card">
+            <div class="project-media">
+              <img src="greenflare-app-site/images/dashboard-tab.PNG" alt="GreenFlare app dashboard screen showing character progress" width="600" height="260" loading="lazy">
+            </div>
+            <div class="project-body">
+              <span class="pill pill-green">Companion App</span>
+              <h3>GreenFlare</h3>
+              <p>A free Escape From Tarkov companion app for tracking tasks, hideout upgrades, barters, Kappa progress and story chapters. Android and iOS.</p>
+              <a class="btn btn-primary" href="greenflare-app-site/index.html">Visit GreenFlare</a>
+            </div>
+          </article>
+
+          <!--Project Card: Coming Soon-->
+          <article class="project-card">
+            <div class="project-media project-media-mystery">
+              <span class="mystery-mark" aria-hidden="true">?</span>
+            </div>
+            <div class="project-body">
+              <span class="pill pill-violet">Upcoming</span>
+              <h3>Coming Soon</h3>
+              <p>Something new is brewing.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!--About-->
+    <section class="band" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-text">
+          <p class="eyebrow">About</p>
+          <h2 id="about-heading">One developer, one wyrm</h2>
+          <p>Wyrmware Studios is a one-person studio. Every project is designed, coded and supported in-house.</p>
+          <p>We start with what players actually need between sessions, then build the tool we wish already existed. Clean, useful, and a little bit magical.</p>
+        </div>
+
+        <!--Value Cards-->
+        <div class="value-list">
+          <article class="value-card">
+            <h3>For the Gamers</h3>
+            <p>Built by a gamer, for gamers.</p>
+          </article>
+          <article class="value-card">
+            <h3>Built to last</h3>
+            <p>Patched and upgraded as the games evolve.</p>
+          </article>
+          <article class="value-card">
+            <h3>Accessible</h3>
+            <p>Readable, keyboard-friendly, and screen reader aware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--Contact-->
+    <section class="band band-dark contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-heading">Open a channel</h2>
+        <p>Found a bug? Have an idea? The wyrm reads every transmission.</p>
+        <a class="btn btn-primary" href="mailto:admin@wyrmwarestudios.com">admin@wyrmwarestudios.com</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!--Footer-->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="wordmark"><span class="wordmark-wyrm">WYRM</span><span class="wordmark-ware">WARE</span></p>
+      <p class="copyright">&copy; 2026 Wyrmware Studios. All rights reserved.</p>
+      <!-- TODO: replace with the studio's Ko-fi page URL -->
+      <a class="kofi-link" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">Support us on Ko-fi<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
