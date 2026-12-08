@@ -3,7 +3,8 @@
   File:        css/styles.css
   Author:      Jonathan Alvarez
   Date:        December 2026
-  Description: Styles for the Wyrmware Studios home page. Dark, cosmic
+  Description: Styles for the Wyrmware Studios home page and privacy
+               policy. Dark, cosmic
                fantasy sci-fi theme with violet and green accents.
 
   Color reference
@@ -551,6 +552,103 @@ button:focus-visible {
   color: #ffb3c1;
 }
 
+/* ===== Legal Pages (Privacy Policy) ===== */
+/* One readable column for long policy text */
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px var(--section-pad);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.legal h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 0.3em;
+}
+
+.legal h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75em;
+  /* Small gap under the sticky header when jumped to from the contents */
+  scroll-margin-top: 16px;
+}
+
+.legal h3 {
+  font-size: 1.05rem;
+  margin: 1.75em 0 0.5em;
+}
+
+.legal-meta {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Links: light violet, underlined */
+.legal a {
+  color: var(--violet-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal a:hover {
+  color: var(--mint);
+}
+
+.legal ul {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+}
+
+.legal li + li {
+  margin-top: 0.35em;
+}
+
+/* Clear spacing between numbered sections */
+.legal section {
+  margin-top: 2.75rem;
+}
+
+/* "Short version" card: surface color with a green accent border */
+.legal-summary {
+  margin-bottom: 2.5rem;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+}
+
+.legal-summary p {
+  margin: 0;
+}
+
+/* Table of contents */
+.legal-toc {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-toc-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--violet-light);
+  margin-bottom: 0.75rem;
+}
+
+.legal-toc ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-toc li + li {
+  margin-top: 0;
+}
 
 /* ===== Footer ===== */
 .site-footer {
@@ -560,6 +658,12 @@ button:focus-visible {
 
 .footer-inner .wordmark {
   margin-bottom: 0.6rem;
+}
+
+/* Privacy Policy link */
+.footer-links {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
 }
 
 .copyright {
@@ -610,13 +714,21 @@ button:focus-visible {
 /* ===== Responsive: Touch screens and mobile (44px tap targets) ===== */
 @media (max-width: 768px), (pointer: coarse) {
   .brand,
-  .site-nav a {
+  .site-nav a,
+  .legal-toc a,
+  .footer-links a {
     min-height: 44px;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .legal-toc a,
+  .footer-links a {
     display: inline-flex;
     align-items: center;
+  }
+
+  .legal-toc ul {
+    gap: 0;
   }
 }
 
@@ -681,6 +793,14 @@ button:focus-visible {
 
   .form-card {
     padding: 24px 20px;
+  }
+
+  .legal {
+    padding: 48px 20px var(--section-pad);
+  }
+
+  .legal-summary {
+    padding: 18px 20px;
   }
 }
 

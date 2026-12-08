@@ -3,14 +3,28 @@
   File:        js/main.js
   Author:      Jonathan Alvarez
   Date:        December 2026
-  Description: Page scripts for the Wyrmware Studios home page.
-               Sends the contact form to Web3Forms with fetch() so the
-               page doesn't redirect, and reports the result.
+  Description: Page scripts for the Wyrmware Studios site (home and
+               privacy pages). Builds protected email links, and sends
+               the contact form to Web3Forms with fetch() so the page
+               doesn't redirect, then reports the result.
 */
 
 document.addEventListener("DOMContentLoaded", function () {
+  setUpEmailLinks();
   setUpContactForm();
 });
+
+/* ===== Protected Email Link ===== */
+// Builds the address from data attributes so it never appears in the HTML source
+function setUpEmailLinks() {
+  var links = document.querySelectorAll(".email-link[data-user][data-domain]");
+
+  links.forEach(function (link) {
+    var address = link.dataset.user + "@" + link.dataset.domain;
+    link.href = "mailto:" + address;
+    link.textContent = address;
+  });
+}
 
 /* ===== Contact Form ===== */
 var FORM_MESSAGES = {

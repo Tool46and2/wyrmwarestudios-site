@@ -4,41 +4,53 @@
     File: main.js
     Author: Jonathan Alvarez
     Date: December 2026
-    Description: scripting for GreenFlare site: tabs, carousel, mobile menu, themes, and contact form (Web3Forms).
+    Description: scripting for GreenFlare site: tabs, carousel, mobile menu, themes, contact form (Web3Forms)
+                 and protected email links. Shared by index.html and privacy.html, so each feature
+                 only runs if its section is on the page.
 */
 
 $(function (){
-    //turns features tab list into jquery UI tabs
-    $("#feature-tabs").tabs();
-
-    //turns screens list into a slick carousel
-    $(".screen-carousel").slick({
-        slidesToShow: 3,
-        centerMode: true,
-        centerPadding: "0px",
-        dots: true,
-        arrows: true,
-        infinite: true,
-        speed: 400,
-        //fewer slides on smaller screens. Slick applies a breakpoint when the window
-        //is narrower than it, so 1025 = "1024px and below", 601 = "600px and below"
-        responsive: [
-            {
-                breakpoint: 1025,
-                settings: {
-                    slidesToShow: 2
-                }
-            },
-            {
-                //one slide, no arrows on phones (swipe and dots still work)
-                breakpoint: 601,
-                settings: {
-                    slidesToShow: 1,
-                    arrows: false
-                }
-            }
-        ]
+    //protected email link: builds the address from data attributes so it never appears in the HTML source
+    $(".email-link").each(function (){
+        const address = $(this).data("user") + "@" + $(this).data("domain");
+        $(this).attr("href", "mailto:" + address).text(address);
     });
+
+    //turns features tab list into jquery UI tabs (home page only)
+    if ($("#feature-tabs").length){
+        $("#feature-tabs").tabs();
+    }
+
+    //turns screens list into a slick carousel (home page only)
+    if ($(".screen-carousel").length){
+        $(".screen-carousel").slick({
+            slidesToShow: 3,
+            centerMode: true,
+            centerPadding: "0px",
+            dots: true,
+            arrows: true,
+            infinite: true,
+            speed: 400,
+            //fewer slides on smaller screens. Slick applies a breakpoint when the window
+            //is narrower than it, so 1025 = "1024px and below", 601 = "600px and below"
+            responsive: [
+                {
+                    breakpoint: 1025,
+                    settings: {
+                        slidesToShow: 2
+                    }
+                },
+                {
+                    //one slide, no arrows on phones (swipe and dots still work)
+                    breakpoint: 601,
+                    settings: {
+                        slidesToShow: 1,
+                        arrows: false
+                    }
+                }
+            ]
+        });
+    }
 
     //mobile menu: hamburger button opens and closes the main nav at 768px and below
     const $header = $(".site-header");
@@ -114,17 +126,19 @@ $(function (){
         }
     }
 
-    //request themes.json
-    $.getJSON("data/themes.json")
-        .done(function (data){
-            allThemes = data.themes;
-            showMoreThemes();
-        })
-        .fail(function(){
-            $("#theme-error").prop("hidden", false);
-            $("#load-more").prop("hidden", true);
-        });
-    
+    //request themes.json (home page only)
+    if ($("#theme-list").length){
+        $.getJSON("data/themes.json")
+            .done(function (data){
+                allThemes = data.themes;
+                showMoreThemes();
+            })
+            .fail(function(){
+                $("#theme-error").prop("hidden", false);
+                $("#load-more").prop("hidden", true);
+            });
+    }
+
     $("#load-more").on("click", showMoreThemes);
 
     //Contact section: send form to Web3Forms with ajax (no page redirect)
