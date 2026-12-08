@@ -598,80 +598,6 @@ main section{
     color: #f08a7a;
 }
 
-.email-fallback {
-    margin: 28px 0 0;
-    color: #b9bdb3;
-}
-
-.email-link {
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-/*FAQ section styles*/
-#faq-list {
-    border: 1px solid #2a322c;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-#faq-list .ui-accordion-header {
-    position: relative;
-    margin: 0;
-    padding: 20px 64px 20px 24px;
-    background-color: #181d19;
-    border: none;
-    border-bottom: 1px solid #2a322c;
-    border-radius: 0;
-    color: #e8e6de;
-    font-family: 'Roboto', Arial, sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-#faq-list .ui-accordion-header:hover {
-    background-color: #1f2520;
-}
-
-#faq-list .ui-accordion-header-active {
-    color: #c2a24e;
-    background-color: #1f2520;
-}
-
-#faq-list .ui-accordion-header::after {
-    content: "+";
-    position: absolute;
-    top: 50%;
-    right: 24px;
-    transform: translateY(-50%);
-    color: #c2a24e;
-    font-size: 26px;
-    font-weight: 400;
-}
-
-#faq-list .ui-accordion-header-active::after {
-    content: "\2212";
-}
-
-#faq-list .ui-accordion-header:focus-visible {
-    outline: 2px solid #c2a24e;
-    outline-offset: -4px;
-}
-
-#faq-list .ui-accordion-content {
-    padding: 16px 24px 20px;
-    background-color: #181d19;
-    border: none;
-    border-bottom: 1px solid #2a322c;
-    border-radius: 0;
-    color: #b9bdb3;
-}
-
-#faq-list .ui-accordion-content p {
-    margin: 0;
-}
-
 /*Footer styles*/
 .site-footer {
     display: grid;
@@ -707,6 +633,13 @@ main section{
 .footer-credits p {
     margin: 0 0 12px;
     line-height: 1.6;
+}
+
+/*back to Wyrmware Studios home page button*/
+.footer-home {
+    margin-top: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
 }
 
 .footer-credits .eyebrow {

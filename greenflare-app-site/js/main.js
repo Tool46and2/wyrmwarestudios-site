@@ -4,7 +4,7 @@
     File: main.js
     Author: Jonathan Alvarez
     Date: December 2026
-    Description: scripting for GreenFlare site: tabs, carousel, themes, contact form (Web3Forms), protected email link and FAQ accordion.
+    Description: scripting for GreenFlare site: tabs, carousel, themes, and contact form (Web3Forms).
 */
 
 $(function (){
@@ -80,18 +80,11 @@ $(function (){
     
     $("#load-more").on("click", showMoreThemes);
 
-    //Contact section: protected email link
-    //builds the address from data attributes so it never appears in the HTML source
-    $(".email-link").each(function (){
-        const address = $(this).data("user") + "@" + $(this).data("domain");
-        $(this).attr("href", "mailto:" + address).text(address);
-    });
-
     //Contact section: send form to Web3Forms with ajax (no page redirect)
     const formMessages = {
         sending: "Sending...",
         success: "Message received. Thanks for the intel.",
-        error: "Something went wrong. Please try again, or email us directly below."
+        error: "Something went wrong. Please try again in a moment."
     };
 
     //shows a success or error message in the status area
@@ -159,12 +152,5 @@ $(function (){
                 $button.prop("disabled", false).text(buttonText);
                 resetCaptcha();
             });
-    });
-
-    //turns FAQs question list into jQuery UI accordion
-    $("#faq-list").accordion({
-        heightStyle: "content",
-        collapsible: true,
-        icons: false
     });
 });
