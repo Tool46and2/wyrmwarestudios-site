@@ -1,0 +1,6 @@
+# Wyrmware Studios: robots.txt
+User-agent: *
+Allow: /
+Disallow: /docs/
+
+Sitemap: https://wyrmwarestudios.com/sitemap.xml

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wyrmware Studios: sitemap of the four public pages -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://wyrmwarestudios.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://wyrmwarestudios.com/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://wyrmwarestudios.com/greenflare/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://wyrmwarestudios.com/greenflare/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+</urlset>

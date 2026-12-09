@@ -650,6 +650,28 @@ button:focus-visible {
   margin-top: 0;
 }
 
+/* ===== 404 Page ===== */
+.not-found {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 120px 24px var(--section-pad);
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.not-found-text {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.not-found .hero-buttons {
+  justify-content: center;
+}
+
 /* ===== Footer ===== */
 .site-footer {
   padding: 48px 0;
@@ -799,6 +821,10 @@ button:focus-visible {
     padding: 48px 20px var(--section-pad);
   }
 
+  .not-found {
+    padding-top: 72px;
+  }
+
   .legal-summary {
     padding: 18px 20px;
   }
@@ -806,12 +832,14 @@ button:focus-visible {
 
 /* ===== Responsive: Small phone (480px and below) ===== */
 @media (max-width: 480px) {
-  /* Hero buttons stack full width */
-  .hero .hero-buttons {
+  /* Hero and 404 buttons stack full width */
+  .hero .hero-buttons,
+  .not-found .hero-buttons {
     flex-direction: column;
   }
 
-  .hero .hero-buttons .btn {
+  .hero .hero-buttons .btn,
+  .not-found .hero-buttons .btn {
     width: 100%;
   }
 }
